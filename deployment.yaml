@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: real-madrid-website
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: real-madrid
+  template:
+    metadata:
+      labels:
+        app: real-madrid
+    spec:
+      containers:
+        - name: real-madrid
+          image: jayd87/real-madrid:latest
+          ports:
+            - containerPort: 80
